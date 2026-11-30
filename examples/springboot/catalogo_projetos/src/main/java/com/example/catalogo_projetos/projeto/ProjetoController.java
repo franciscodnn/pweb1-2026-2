@@ -51,7 +51,7 @@ public class ProjetoController {
   public ResponseEntity<Projeto> criar(@RequestBody Projeto novo) {
     Projeto salvo = this.projetoService.save(novo); // salvar(novo);
     URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-        .path("/{id}").buildAndExpand(salvo.id()).toUri();
+        .path("/{id}").buildAndExpand(salvo.getId()).toUri();
     return ResponseEntity.created(location).body(salvo); // 201 + header Location
   }
 
@@ -61,7 +61,8 @@ public class ProjetoController {
   //   if (!projetos.containsKey(id)) {
   //     return ResponseEntity.notFound().build(); // 404
   //   }
-  //   Projeto atualizado = dados.comId(id);
+  //   dados.setId(id);
+  //   Projeto atualizado = dados;
   //   projetos.put(id, atualizado);
   //   return ResponseEntity.ok(atualizado); // 200
   // }

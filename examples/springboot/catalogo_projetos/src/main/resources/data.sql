@@ -1,0 +1,2 @@
+INSERT INTO projects (title, description, techs, repo_url, years_experience) VALUES ('Task Manager', 'App de gerenciamento de tarefas', 'Java, Spring Boot', 'https://github.com/exemplo/algoritmos', 2);
+INSERT INTO projects (title, description, techs, repo_url, years_experience) VALUES ('Meus Projetos', 'Meus projetos implementados durante o curso', 'Angular, Java, Spring Boot', 'https://github.com/exemplo/spring-boot', 3);

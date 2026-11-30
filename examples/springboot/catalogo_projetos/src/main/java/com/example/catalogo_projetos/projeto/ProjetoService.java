@@ -15,7 +15,12 @@ public class ProjetoService {
   private final Map<Long, Projeto> projetos = new ConcurrentHashMap<>();
   private final AtomicLong sequencia = new AtomicLong();
 
-  public ProjetoService() {
+  // Repositório JPA: persiste no banco (H2)
+  private final ProjetoRepository projetoRepository;
+
+  // Injeção de dependência pelo construtor (o Spring fornece o repositório)
+  public ProjetoService(ProjetoRepository projetoRepository) {
+    this.projetoRepository = projetoRepository;
     this.saveToDB(new Projeto(null, "Portfólio", "SPA com Angular e signals",
         List.of("Angular", "TypeScript"), "https://github.com/exemplo/portfolio", 1));
     this.saveToDB(new Projeto(null, "Catálogo API", "API REST com Spring Boot",
@@ -24,7 +29,7 @@ public class ProjetoService {
 
   public List<Projeto> list(String tech, int limit) {
     return this.projetos.values().stream()
-        .filter(p -> tech == null || p.techs().contains(tech))
+        .filter(p -> tech == null || p.getTechs().contains(tech))
         .limit(limit)
         .toList();
   }
@@ -34,16 +39,19 @@ public class ProjetoService {
   }
 
   public Projeto save(Projeto newProject) {
-    return this.saveToDB(newProject);
+    // Garante um INSERT: se o JSON trouxer um "id", o save() faria UPDATE
+    // (sobrescrevendo um projeto existente). O id é gerado pelo banco.
+    newProject.setId(null);
+    return this.projetoRepository.save(newProject); // INSERT INTO projects ...
   }
 
   public Projeto update(Long id, Projeto dados) {
     if (!this.projetos.containsKey(id)) {
       return null; 
     }
-    Projeto atualizado = dados.comId(id);
-    this.projetos.put(id, atualizado);
-    return atualizado; // 200
+    dados.setId(id);
+    this.projetos.put(id, dados);
+    return dados; // 200
   }
 
   public Projeto remove(Long id) {
@@ -51,8 +59,8 @@ public class ProjetoService {
   }
 
   private Projeto saveToDB(Projeto p) {
-    Projeto comId = p.comId(sequencia.incrementAndGet());
-    this.projetos.put(comId.id(), comId);
-    return comId;
+    p.setId(sequencia.incrementAndGet());
+    this.projetos.put(p.getId(), p);
+    return p;
   }
 }
