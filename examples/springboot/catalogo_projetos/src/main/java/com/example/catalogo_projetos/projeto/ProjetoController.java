@@ -69,10 +69,10 @@ public class ProjetoController {
 
   // DELETE /projects/1
   @DeleteMapping("/{id:\\d+}")
-  public ResponseEntity<Void> remover(@PathVariable Long id) {
+  public ResponseEntity<Projeto> remover(@PathVariable Long id) {
     Projeto removido = this.projetoService.remove(id);
     return removido != null 
-              ? ResponseEntity.noContent().build() // 204
+              ? ResponseEntity.ok(removido) // 204
               : ResponseEntity.notFound().build(); // 404
   }
 

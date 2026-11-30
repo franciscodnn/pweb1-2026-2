@@ -1,14 +1,16 @@
 
 ### GET
 GET http://localhost:8080/projects
+### GET
+GET http://localhost:8080/projects/3
 
 ### POST
 POST http://localhost:8080/projects
 Content-Type: application/json
 
 {
-    "title": "Task Manager",
-    "description": "Gerenciador de tarefas",
+    "title": "Portfólio",
+    "description": "Meu portfólio de projetos desenvolvidos",
     "techs": [
         "Java",
         "Spring Boot",
