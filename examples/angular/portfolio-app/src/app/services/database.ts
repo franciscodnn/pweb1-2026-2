@@ -15,6 +15,8 @@ export class Database {
     private supabaseUrl = environment.supabaseUrl;
     private supabaseKey = environment.supabaseKey;
 
+    private apiRestCatalogo = 'http://localhost:8080';
+
     private get headers() {
         return {
             'apikey': this.supabaseKey,
@@ -70,7 +72,7 @@ export class Database {
         const novoProjeto = { ...rest, ['repo_url']: repoUrl };
 
         this.http.post<Project>(
-            `${this.supabaseUrl}/project`,
+            `${this.apiRestCatalogo}/projects`,
             novoProjeto,
             { headers: this.headers })
             .subscribe({
@@ -97,7 +99,7 @@ export class Database {
     loadProjectsFromSupabase() {
         // Método GET do HTTP
         this.http.get<Project[]>(
-            `${this.supabaseUrl}/project`,
+            `${this.apiRestCatalogo}/projects`,
             { headers : this.headers }).subscribe(
             {
                 next: (data) => {
